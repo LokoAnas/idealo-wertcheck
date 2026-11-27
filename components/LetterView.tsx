@@ -77,7 +77,8 @@ export function LetterView({
   fields: LetterFields;
   onField?: (key: keyof LetterFields, value: string) => void;
 }) {
-  const readOnly = lang === "en"; // the translation is for understanding; edit the German one
+  // Both tabs share the same values, so the blanks can be filled in either one. Without a handler (the print tab) they are plain text.
+  const readOnly = !onField;
   const render = (segments: Segment[]) =>
     segments.map((s, i) =>
       typeof s === "string" ? (

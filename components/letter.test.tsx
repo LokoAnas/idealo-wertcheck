@@ -6,7 +6,8 @@ import { LetterView } from "./LetterView";
 import { fixtureLetterFields } from "./fixtures";
 import type { Lang } from "@/lib/letter/template";
 
-const view = (lang: Lang, fields = fixtureLetterFields) => renderToStaticMarkup(<LetterView lang={lang} fields={fields} />);
+const view = (lang: Lang, fields = fixtureLetterFields, editable = true) =>
+  renderToStaticMarkup(<LetterView lang={lang} fields={fields} onField={editable ? () => {} : undefined} />);
 const screen = (fields = fixtureLetterFields, ui: "en" | "de" = "de", tab: Lang = "de") =>
   renderToStaticMarkup(<I18nProvider locale={ui}><LetterScreen tab={tab} fields={fields} onField={() => {}} /></I18nProvider>);
 
@@ -23,15 +24,20 @@ describe("signature line", () => {
     expect(name).toBeGreaterThan(sign);
   });
 
-  it("an empty signature shows a placeholder in the letter's language and stays editable in German", () => {
+  it("an empty signature shows a placeholder in the letter's language and stays editable", () => {
     const empty = { ...fixtureLetterFields, signature: "" };
     expect(view("de", empty)).toContain('placeholder="Hier unterschreiben"');
     expect(view("en", empty)).toContain('placeholder="sign here"');
     expect(view("de", empty)).not.toMatch(/wc-sign-input[^>]*readOnly/);
   });
 
-  it("the English translation is read-only, like its other fields", () => {
-    expect(view("en")).toMatch(/class="wc-sign-input"[^>]*readOnly=""/);
+  it("the blanks can be filled in either language tab (they share the same values)", () => {
+    expect(view("en")).not.toMatch(/readOnly/);
+    expect(view("de")).not.toMatch(/readOnly/);
+  });
+
+  it("without a handler (the print tab) the sheet is plain text", () => {
+    expect(view("de", fixtureLetterFields, false)).toMatch(/class="wc-sign-input"[^>]*readOnly=""/);
   });
 
   it("long names get a smaller pen so they stay on the line", () => {
