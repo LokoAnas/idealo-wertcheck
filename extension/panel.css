@@ -1,0 +1,5 @@
+@import "../shared/tokens.css";
+@import "../app/wertcheck.css";
+html, body { margin: 0; height: 100%; background: var(--paper); }
+.wc-page { height: 100%; display: flex; flex-direction: column; }
+#frame { width: 100%; flex: 1; min-height: 0; border: 0; display: block; background: var(--paper); }

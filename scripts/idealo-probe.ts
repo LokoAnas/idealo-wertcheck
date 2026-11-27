@@ -1,0 +1,161 @@
+// Lists idealo MCP tools with full input schemas, runs one sample search and
+// writes docs/idealo-schema-notes.md (SPEC §7.3). Run: npm run idealo:probe
+import fs from "node:fs";
+import path from "node:path";
+import { getEnv } from "../lib/env";
+import { callIdealoTool, IdealoAuthError, listIdealoTools, resetIdealoClient } from "../lib/idealo/client";
+import { getUsage } from "../lib/idealo/usage";
+
+const SAMPLE_QUERY = "Sofa 3-Sitzer";
+const OUT = path.join(process.cwd(), "docs", "idealo-schema-notes.md");
+
+type JsonSchema = {
+  type?: string;
+  properties?: Record<string, { type?: string; description?: string; enum?: unknown[]; default?: unknown }>;
+  required?: string[];
+};
+
+/** Build search args from the real schema by matching property names. Never hardcode blindly. */
+function buildSearchArgs(schema: JsonSchema, marketplace: string): {
+  args: Record<string, unknown>;
+  unmatchedRequired: string[];
+} {
+  const props = schema.properties ?? {};
+  const args: Record<string, unknown> = {};
+  const pick = (re: RegExp) => Object.keys(props).find((k) => re.test(k));
+
+  const q = pick(/^(query|q|search(term|query)?|keywords?|term|text)$/i);
+  if (q) args[q] = SAMPLE_QUERY;
+
+  const mk = pick(/^(marketplace|country|site|market|locale|region)$/i);
+  if (mk) {
+    const p = props[mk];
+    args[mk] = p.enum?.includes(marketplace)
+      ? marketplace
+      : p.enum?.find((v) => String(v).toLowerCase() === marketplace.toLowerCase()) ?? marketplace;
+  }
+
+  const lim = pick(/^(limit|page_?size|size|count|max_?results|top)$/i);
+  if (lim) args[lim] = 8;
+
+  const unmatchedRequired = (schema.required ?? []).filter((k) => !(k in args));
+  return { args, unmatchedRequired };
+}
+
+/** Trim big arrays so the notes file stays readable. */
+function trim(value: unknown, depth = 0): unknown {
+  if (Array.isArray(value)) {
+    const head = value.slice(0, 3).map((v) => trim(v, depth + 1));
+    return value.length > 3 ? [...head, `… ${value.length - 3} more`] : head;
+  }
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, trim(v, depth + 1)]));
+  }
+  if (typeof value === "string" && value.length > 300) return value.slice(0, 300) + "…";
+  return value;
+}
+
+function summarizeContent(result: Awaited<ReturnType<typeof callIdealoTool>>) {
+  const out: { structured?: unknown; texts: unknown[]; isError: boolean } = {
+    structured: undefined,
+    texts: [],
+    isError: Boolean((result as { isError?: boolean }).isError),
+  };
+  const r = result as { structuredContent?: unknown; content?: Array<{ type: string; text?: string }> };
+  if (r.structuredContent !== undefined) out.structured = trim(r.structuredContent);
+  for (const block of r.content ?? []) {
+    if (block.type === "text" && block.text !== undefined) {
+      try {
+        out.texts.push(trim(JSON.parse(block.text)));
+      } catch {
+        out.texts.push(block.text.length > 2000 ? block.text.slice(0, 2000) + "…" : block.text);
+      }
+    } else {
+      out.texts.push(`[${block.type} block]`);
+    }
+  }
+  return out;
+}
+
+async function main() {
+  const env = getEnv();
+  console.log(`Connecting to ${env.IDEALO_MCP_URL} …`);
+
+  const tools = await listIdealoTools();
+  console.log(`\n${tools.length} tools:`);
+  for (const t of tools) {
+    console.log(`\n── ${t.name}\n${t.description ?? "(no description)"}`);
+    console.log(JSON.stringify(t.inputSchema, null, 2));
+  }
+
+  const search = tools.find((t) => t.name === "search_products");
+  let callSection = "_`search_products` not found; no sample call made._\n";
+  let sampleOk = false;
+
+  if (search) {
+    const { args, unmatchedRequired } = buildSearchArgs(search.inputSchema as JsonSchema, env.IDEALO_MARKETPLACE);
+    console.log(`\nSample call: search_products ${JSON.stringify(args)}`);
+    if (unmatchedRequired.length) {
+      console.warn(`Required params I could not fill: ${unmatchedRequired.join(", ")} — fix buildSearchArgs() after reading the schema above.`);
+      callSection = `_Sample call skipped: required params not auto-filled: ${unmatchedRequired.join(", ")}._\n`;
+    } else {
+      const result = await callIdealoTool("search_products", args);
+      const sum = summarizeContent(result);
+      sampleOk = !sum.isError;
+      console.log(`\nResponse (trimmed):\n${JSON.stringify(sum, null, 2).slice(0, 4000)}`);
+      callSection =
+        `Arguments sent:\n\n\`\`\`json\n${JSON.stringify(args, null, 2)}\n\`\`\`\n\n` +
+        `isError: \`${sum.isError}\`\n\n` +
+        (sum.structured !== undefined
+          ? `\`structuredContent\` (trimmed to 3 items per array):\n\n\`\`\`json\n${JSON.stringify(sum.structured, null, 2)}\n\`\`\`\n\n`
+          : "No `structuredContent` in the response.\n\n") +
+        `\`content\` blocks (trimmed):\n\n\`\`\`json\n${JSON.stringify(sum.texts, null, 2)}\n\`\`\`\n`;
+    }
+  }
+
+  const md = [
+    "# idealo MCP — schema notes",
+    "",
+    `Generated by \`npm run idealo:probe\` on ${new Date().toISOString()}.`,
+    `Endpoint: \`${env.IDEALO_MCP_URL}\`, marketplace: \`${env.IDEALO_MARKETPLACE}\`.`,
+    "",
+    "> `productRef` values are opaque and short-lived: never persist them (SPEC §5, §7.4).",
+    "> Build `lib/idealo/adapter.ts` from the real shapes below, not from assumptions.",
+    "",
+    "## Tools",
+    "",
+    ...tools.flatMap((t) => [
+      `### \`${t.name}\``,
+      "",
+      t.description ?? "_no description_",
+      "",
+      "Input schema:",
+      "",
+      "```json",
+      JSON.stringify(t.inputSchema, null, 2),
+      "```",
+      "",
+    ]),
+    `## Sample: \`search_products\` for "${SAMPLE_QUERY}"`,
+    "",
+    callSection,
+  ].join("\n");
+
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, md);
+  console.log(`\nWrote ${path.relative(process.cwd(), OUT)}`);
+  const u = getUsage();
+  console.log(`idealo calls today: ${u.used}/${u.budget}`);
+  if (!sampleOk) process.exitCode = 1;
+}
+
+main()
+  .catch((err) => {
+    if (err instanceof IdealoAuthError) console.error(err.message);
+    else console.error("Probe failed:", err instanceof Error ? `${err.name}: ${err.message}` : err);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await resetIdealoClient();
+    process.exit(process.exitCode ?? 0);
+  });

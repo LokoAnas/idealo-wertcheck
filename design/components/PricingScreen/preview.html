@@ -1,0 +1,49 @@
+<!-- @dsCard group="Step 3 · Prices" height=760 width=1280 subtitle="Mid-way, complete and idealo-down states" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+html, body { margin: 0; background: var(--paper); }
+.pv-tools { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 12px 24px; border-bottom: 1px dashed var(--line); background: var(--paper); font: 14px/1.4 var(--font-sans); color: var(--ink-muted); position: sticky; top: 0; z-index: 5; }
+.pv-group { display: inline-flex; border: 1.5px solid var(--field-border); border-radius: 8px; overflow: hidden; }
+.pv-group button { font: inherit; font-size: 14px; background: var(--surface); color: var(--ink); border: 0; padding: 6px 12px; cursor: pointer; }
+.pv-group button + button { border-left: 1px solid var(--line); }
+.pv-group button[aria-pressed="true"] { background: var(--fair-yellow); color: var(--on-yellow); font-weight: 500; }
+.pv-replay { font: inherit; font-size: 14px; background: none; border: 0; text-decoration: underline; color: var(--ink); cursor: pointer; padding: 6px 0; }
+</style>
+<div id="root"></div>
+<script>
+
+var WC = window.Wertcheck, h = React.createElement, useState = React.useState;
+var D = WC.demo;
+function Box(p){ return h('div', { className: 'wc-page', style: Object.assign({ padding: 24, minHeight: '100%' }, p.style || {}) }, p.children); }
+function Row(p){ return h('div', { style: { marginBottom: 28 } }, p.title && h('div', { className: 'wc-small wc-muted', style: { marginBottom: 10 } }, p.title), p.children); }
+function Page(p){
+  return h('div', { className: 'wc-page', style: p.mobile ? { width: 390, margin: '0 auto', border: '1px solid var(--line)' } : null },
+    h(WC.AppHeader, { status: p.status || 'live' }), h(WC.StepIndicator, { current: p.step }), p.children, h(WC.AppFooter));
+}
+function Switch(p){
+  return h('div', { className: 'pv-group', role: 'group', 'aria-label': p.label }, p.options.map(function(o){
+    return h('button', { key: o[0], type: 'button', 'aria-pressed': p.value === o[0], onClick: function(){ p.onChange(o[0]); } }, o[1]);
+  }));
+}
+function Tools(p){ return h('div', { className: 'pv-tools' }, p.children); }
+function mount(el){ ReactDOM.createRoot(document.getElementById('root')).render(el); }
+
+
+var DONE = [{ label: '3-seater fabric sofa', status: 'done', price: 399, matches: 3 }, { label: 'Double bed + mattress', status: 'done', price: 349, matches: 4 }, { label: '2-door wardrobe', status: 'done', price: 179, matches: 5 }];
+var MID = DONE.concat([{ label: 'Dining table + 2 chairs', status: 'searching' }, { label: 'Fridge-freezer', status: 'queued' }, { label: 'Washing machine', status: 'queued' }]);
+var ALL = DONE.concat([{ label: 'Dining table + 2 chairs', status: 'done', price: 149, matches: 3 }, { label: 'Fridge-freezer', status: 'done', price: 329, matches: 6 }, { label: 'Washing machine', status: 'done', price: 379, matches: 4 }]);
+var DOWN = DONE.concat([{ label: 'Dining table + 2 chairs', status: 'estimate', price: 149 }, { label: 'Fridge-freezer', status: 'searching' }, { label: 'Washing machine', status: 'queued' }]);
+
+function App(){
+  var vs = useState('mid'), st = vs[0], setSt = vs[1];
+  var ws = useState('desktop'), view = ws[0], setView = ws[1];
+  var rows = { mid: MID, done: ALL, down: DOWN }[st];
+  var banner = st === 'down' ? { tone: 'info', message: 'idealo didn\u2019t respond. We switched to saved prices so you can continue.' } : null;
+  return h('div', null,
+    h(Tools, null,
+      h(Switch, { label: 'State', value: st, onChange: setSt, options: [['mid','Mid-way'],['done','All priced'],['down','idealo down']] }),
+      h(Switch, { label: 'Viewport', value: view, onChange: setView, options: [['desktop','Desktop'],['mobile','Mobile 390']] })),
+    h(Page, { step: 3, mobile: view === 'mobile', status: st === 'down' ? 'replay' : 'live' }, h(WC.PricingScreen, { rows: rows, banner: banner })));
+}
+mount(h(App));
+</script>

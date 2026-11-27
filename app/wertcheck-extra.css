@@ -1,0 +1,149 @@
+/* Additions the SPEC needs that the design export doesn't draw. Same tokens, same language.
+   Replace or fold into wertcheck.css if a later design export covers them. */
+
+/* StatusBadge: budget nearly used (SPEC §7.4 amber) */
+.wc-status[data-state="warn"] .wc-dot { background: var(--fair-yellow); border: 1.5px solid var(--ink); }
+
+/* StatusBadge: AI key or models missing (hollow red ring, like offline) */
+.wc-status[data-state="noai"] .wc-dot { background: transparent; border: 2px solid var(--over-red); }
+
+/* ItemRow: category / age / remove, tucked under the row so the list stays quiet (SPEC §6.4) */
+.wc-row-edit { margin-top: var(--space-4); }
+.wc-row-edit > summary { cursor: pointer; list-style: none; display: inline-block; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.wc-row-edit > summary::-webkit-details-marker { display: none; }
+.wc-row-edit-body { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-16); padding: var(--space-12) 0 var(--space-4); }
+.wc-row-edit-body .wc-field { min-width: 0; }
+.wc-row-edit-body .wc-input--num { max-width: 96px; }
+.wc-row-edit-body .wc-select { min-width: 180px; }
+
+/* PricingProgress: item that failed outright */
+.wc-prow[data-status="failed"] .wc-prow-price { color: var(--ink-muted); }
+.wc-ico-fail { color: var(--over-red); }
+
+/* ItemPriceTable: edited marker and inline edit */
+.wc-tedited { font-size: 14px; color: var(--ink-muted); font-weight: 400; }
+.wc-tedit > summary { cursor: pointer; list-style: none; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; display: inline-block; }
+.wc-tedit > summary::-webkit-details-marker { display: none; }
+.wc-tedit-body { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-12); padding: var(--space-8) 0 var(--space-4); }
+.wc-tedit-body .wc-input--num { max-width: 96px; }
+
+/* Pricing: continue button and report back-link spacing */
+.wc-continue { margin-top: var(--space-24); }
+.wc-back { margin-bottom: var(--space-16); }
+.wc-form-hint { font-size: 14px; color: var(--ink-muted); }
+
+/* Dev gallery */
+.wc-gallery-section { border-top: 3px solid var(--ink); margin-top: var(--space-48); padding-top: var(--space-16); }
+.wc-gallery-section > h2 { font-size: 20px; margin-bottom: var(--space-16); }
+
+/* LetterView: signature line. The typed name appears in a handwriting style, like a pen signature. */
+.wc-sign { position: relative; display: flex; align-items: flex-end; gap: var(--space-8); max-width: 340px; min-height: 76px; margin: var(--space-8) 0 var(--space-4); border-bottom: 1.5px solid var(--sheet-ink); }
+.wc-sign-x { padding-bottom: 8px; font-size: 20px; line-height: 1; color: var(--sheet-ink); opacity: 0.55; }
+/* .wc-page prefix: the design resets inputs with `.wc-page input { font: inherit; color: inherit }` */
+.wc-page .wc-sign-input {
+  flex: 1; min-width: 0; width: 100%;
+  font-family: var(--font-signature), "Segoe Script", "Bradley Hand", cursive;
+  font-weight: 500; line-height: 1.15; letter-spacing: 0.01em;
+  color: #1f3a8a; /* blue ballpoint */
+  background: transparent; border: 0; border-radius: 0; padding: 0 4px 2px; margin: 0;
+  transform: rotate(-2deg); transform-origin: left bottom;
+}
+.wc-page .wc-sign-input::placeholder { font-family: var(--font-sans); font-size: 14px; font-weight: 400; color: #5b6570; opacity: 0.8; transform: none; letter-spacing: 0; }
+.wc-page .wc-sign-input:focus { outline: none; }
+.wc-sign:focus-within { box-shadow: 0 3px 0 -1px #f5c400; }
+.wc-letter-use-name { margin-top: var(--space-16); max-width: 62ch; }
+@media print {
+  /* an empty signature prints as a blank line to sign by hand */
+  .wc-page .wc-sign-input::placeholder { color: transparent; }
+  .wc-letter-use-name { display: none; }
+  .wc-sign:focus-within { box-shadow: none; }
+}
+
+/* ── Print: the result becomes a dated record; the letter prints as a clean sheet ─────────────── */
+.wc-print-only { display: none; }
+.wc-snap p, .wc-snap ul { margin: 0 0 var(--space-8); }
+.wc-snap ul { padding-left: var(--space-24); display: grid; gap: var(--space-4); }
+.wc-snap-method { margin-top: var(--space-32); }
+.wc-snap-method h2 { margin-top: var(--space-16); }
+.wc-snap-foot { color: var(--ink-muted); font-size: 14px; }
+.wc-tsource { font-size: 12px; font-weight: 400; color: var(--ink-muted); line-height: 1.35; margin-top: 2px; }
+.wc-turl { display: block; word-break: break-all; font-size: 11px; }
+.wc-tsource a { color: #1f3a8a; text-decoration: underline; text-underline-offset: 2px; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+
+  /* always paper-white and dark ink, whatever the screen theme */
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --paper: #ffffff !important; --surface: #ffffff !important; --ink: #111111 !important;
+    --ink-muted: #444444 !important; --line: #bdbdbd !important; --field-border: #444444 !important;
+    --over-red: #c2362b !important; --ok-green: #2f7a57 !important; --ok-green-text: #2f7a57 !important;
+    --yellow-wash: #fff1b0 !important; --sheet: #ffffff !important; --estimate-text: #444444 !important;
+  }
+  html, body, .wc-page { background: #fff !important; color: #111; }
+  /* backgrounds (the ruler bar, the yellow marker) must print */
+  .wc-page, .wc-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .wc-print-only { display: block; }
+  .wc-screen { padding: 0; }
+
+  /* chrome that means nothing on paper */
+  .wc-header, .wc-steps, .wc-steps-compact, .wc-footer, .wc-btn, .wc-link-btn, .wc-back, .wc-scenario,
+  .wc-next, .wc-rb, .wc-tedit, .wc-banner, .wc-toast, .wc-tabs { display: none !important; }
+
+  /* the ruler prints in its final state */
+  .wc-bar, .wc-marker, .wc-hero-fig-wrap { transition: none !important; }
+  .wc-bar { width: var(--bar-final, 0%) !important; } /* final length even if printed mid-animation */
+  .wc-ratio { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+  .wc-report-cols { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-16); }
+  .wc-hero { margin-top: var(--space-16); }
+  .wc-hero, .wc-trow, .wc-snap, .wc-caveats li { break-inside: avoid; }
+  .wc-caveats { margin-top: var(--space-24); }
+
+  /* the letter: only the sheet */
+  .wc-letter-screen > h1, .wc-letter-screen .wc-lede-p, .wc-letter-screen .wc-letter-next,
+  .wc-letter-screen .wc-letter-actions, .wc-letter-screen .wc-letter-top { display: none !important; }
+  /* nothing but the sheet: also the Before/After signing switch, the hint under the sheet, the back link */
+  .wc-letter-screen > :not(.wc-sheet) { display: none !important; }
+  .wc-letter-screen .wc-sheet { margin: 0; max-width: none; padding: 0; box-shadow: none; }
+}
+
+/* idealo logo. Transparent artwork in navy, so on a dark page it sits on a white plate. */
+.wc-header-brand { align-items: center; }
+.wc-logo { display: block; height: 30px; width: auto; box-sizing: content-box; margin-right: var(--space-4); }
+:root[data-theme="dark"] .wc-logo { background: #fff; padding: 4px 10px; border-radius: var(--radius-input); }
+.wc-logo--print { margin: 0 0 var(--space-12); }
+@media print {
+  .wc-logo { background: none !important; padding: 0 !important; }
+}
+
+/* SurchargeBar: the surcharge field at the top of the report */
+.wc-surcharge-bar { margin-top: var(--space-24); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--space-8) 0; max-width: 760px; }
+.wc-surcharge-bar > summary { cursor: pointer; list-style: none; padding: var(--space-8) 0; font-weight: 500; }
+.wc-surcharge-bar > summary::-webkit-details-marker { display: none; }
+.wc-surcharge-bar-edit { text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.wc-surcharge-bar-body { display: grid; gap: var(--space-12); padding: var(--space-8) 0 var(--space-16); }
+@media print { .wc-surcharge-bar { display: none; } }
+
+/* Extension panel (/panel): a narrow column inside the browser's side panel or drawer */
+.wc-panel-intro { padding: var(--space-12) var(--space-16) 0; }
+.wc-panel-title { margin: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wc-panel-note { margin: var(--space-4) 0 0; }
+.wc-panel-block { padding: var(--space-16); }
+.wc-panel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); padding: var(--space-8) var(--space-16) var(--space-24); }
+.wc-compact-review { margin: var(--space-16); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.wc-compact-line { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-8) 0; }
+.wc-compact-summary { font-weight: 500; }
+.wc-compact-body { display: grid; gap: var(--space-24); padding: var(--space-8) 0 var(--space-24); }
+.wc-compact-body .wc-aside-title { margin: 0 0 var(--space-8); }
+.wc-panel .wc-screen { padding-top: var(--space-24); }
+.wc-panel .wc-header { max-width: none; }
+.wc-panel .wc-footer { padding-top: var(--space-16); }
+.wc-panel .wc-steps, .wc-panel .wc-steps-compact { display: none; }
+
+/* Theme toggle in the header: a square button that matches the language switch */
+.wc-theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; cursor: pointer; color: var(--ink); background: var(--surface); border: 1.5px solid var(--field-border); border-radius: var(--radius-button); }
+.wc-theme-btn:hover { background: var(--paper); }
+.wc-theme-btn:focus-visible { outline: 3px solid var(--fair-yellow); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+@media print { .wc-theme-btn { display: none !important; } }

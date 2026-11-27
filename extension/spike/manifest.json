@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "idealo Wertcheck (spike)",
+  "version": "0.0.4",
+  "description": "Spike for EXTENSION_SPEC step 0: proves button injection, service-worker fetch/POST, side panel and iframe approaches.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.immobilienscout24.de/*",
+    "https://*.immobilienscout24.de/*",
+    "http://localhost:3000/*",
+    "https://cdn.idealo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.immobilienscout24.de/expose/*",
+        "http://localhost:3000/api/spike/listing*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Wertcheck spike: open panel"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.html",
+        "panel.js"
+      ],
+      "matches": [
+        "https://www.immobilienscout24.de/*",
+        "http://localhost:3000/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "wertcheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "idealo Wertcheck \u00b7 M\u00f6bliert-Check (concept)",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "idealo:login": "tsx --env-file-if-exists=.env.local scripts/idealo-login.ts",
+    "idealo:probe": "tsx --env-file-if-exists=.env.local scripts/idealo-probe.ts",
+    "pdf:links": "tsx scripts/pdf-links.ts",
+    "llm:models": "tsx --env-file-if-exists=.env.local scripts/llm-models.ts",
+    "example": "tsx --env-file-if-exists=.env.local scripts/run-example.ts",
+    "test": "vitest run",
+    "ext:build": "node extension/build.mjs",
+    "ext:watch": "node extension/build.mjs --watch",
+    "ext:build:e2e": "EXT_E2E=1 node extension/build.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "bottleneck": "^2.19.5",
+    "heic-convert": "^2.1.0",
+    "mammoth": "^1.13.0",
+    "next": "^16.4.6",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.8",
+    "@types/heic-convert": "^2.1.1",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "open": "^11.0.4",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

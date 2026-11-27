@@ -1,0 +1,58 @@
+{
+  "query": "Waschmaschine",
+  "marketplace": "DE",
+  "category": "washing_machine",
+  "results": [
+    {
+      "name": "Miele WWA 120 WCS",
+      "price": 699,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/206144574_-wwa-120-wcs-miele.html"
+    },
+    {
+      "name": "Siemens WM14N22A",
+      "price": 499,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/209672973_-wm14n22a-siemens.html"
+    },
+    {
+      "name": "Bosch WAN28271",
+      "price": 535,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/207970097_-wan28271-bosch.html"
+    },
+    {
+      "name": "Haier HW70-BP14929",
+      "price": 279,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/204326638_-hw70-bp14929-haier.html"
+    },
+    {
+      "name": "Bosch WAN28127",
+      "price": 440,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/203261506_-wan28127-bosch.html"
+    },
+    {
+      "name": "LG F4WB309YB",
+      "price": 399,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/209922783_-f4wb309yb-lg-electronics.html"
+    },
+    {
+      "name": "Bosch WGE02490",
+      "price": 399,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/204916643_-wge02490-bosch.html"
+    },
+    {
+      "name": "Siemens WM14N127",
+      "price": 419,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/203243840_-wm14n127-siemens.html"
+    },
+    {
+      "name": "Bauknecht BPW 814 A",
+      "price": 299,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/201895407_-bpw-814-a-bauknecht.html"
+    },
+    {
+      "name": "PKM WA5-1016WT",
+      "price": 170.08,
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/210650070_-wa5-1016wt-pkm.html"
+    }
+  ],
+  "recordedAt": "2026-11-27T15:43:41.594Z"
+}

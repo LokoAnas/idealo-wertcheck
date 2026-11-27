@@ -1,0 +1,34 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets and local state (SPEC §9)
+.env.local
+.env*.local
+env.local
+.idealo-auth.json
+.cache/
+
+.DS_Store
+extension/dist/
+extension/dist-e2e/
+
+# every env file except the example, plus OS and editor noise
+.env
+.env.*
+!.env.example
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+npm-debug.log*
+
+# local PDFs (design exports and spec printouts), kept on disk only
+/Claude*.pdf
+
+# Claude Code local settings
+.claude/settings.local.json

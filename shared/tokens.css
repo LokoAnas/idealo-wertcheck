@@ -1,0 +1,37 @@
+/* Design tokens from design/tokens.json (Claude Design export). Light is the default;
+   the header toggle sets data-theme="dark" on <html> (it does not follow the OS). */
+:root {
+  --paper: #F3F4F1;
+  --surface: #FFFFFF;
+  --ink: #1D2733;
+  --ink-muted: #5B6570;
+  --line: #C8CCC6;
+  --field-border: var(--ink-muted);
+  --fair-yellow: #F5C400;
+  --on-yellow: #1D2733;
+  --yellow-wash: #FFF1B0;
+  --over-red: #C2362B;
+  --on-red: #FFFFFF;
+  --ok-green: #2F7A57;
+  --on-green: #FFFFFF;
+  --ok-green-text: #2F7A57;
+  --estimate-grey: #8A939B;
+  --estimate-text: var(--ink-muted);
+  --sheet: #FFFFFF;
+  --sheet-ink: #1D2733;
+  --shadow-sheet: 0 1px 2px rgba(29,39,51,0.10), 0 12px 28px rgba(29,39,51,0.12);
+
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-72: 72px;
+
+  --radius-input: 6px; --radius-button: 8px; --radius-pill: 999px; --radius-sheet: 2px;
+
+  --font-sans: var(--font-archivo), "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --paper: #12171D; --surface: #1A2129; --ink: #E9ECEA; --ink-muted: #A3ACB4; --line: #34404B;
+  --yellow-wash: #4A3F0A; --over-red: #E0574B; --on-red: #12171D; --ok-green-text: #5BBF92;
+  --sheet: #E9ECEA;
+  --shadow-sheet: 0 1px 2px rgba(0,0,0,0.5), 0 12px 28px rgba(0,0,0,0.5);
+}

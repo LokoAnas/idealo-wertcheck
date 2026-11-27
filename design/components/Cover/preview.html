@@ -1,0 +1,42 @@
+<!-- @dsCard height=288 -->
+<style>
+html, body { margin: 0; background: var(--paper); }
+.cv { width: 960px; height: 288px; position: relative; background: var(--paper); font-family: var(--font-sans); }
+.cv svg { position: absolute; inset: 0; }
+.ink { fill: var(--ink); } .red { fill: var(--over-red); } .yel { fill: var(--fair-yellow); } .grn { fill: var(--ok-green); } .est { fill: var(--estimate-grey); }
+.tk { fill: var(--paper); } .mk { stroke: var(--ink); stroke-width: 2; }
+.r6 { rx: var(--radius-input); } .r2 { rx: 2px; } .r8 { rx: var(--radius-button); }
+.nm { position: absolute; left: 32px; bottom: 32px; width: 420px; }
+.nm h1 { margin: 0; font-size: 64px; line-height: .95; font-weight: 700; font-stretch: 125%; color: var(--ink); letter-spacing: -0.01em; }
+.nm p { margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-muted); }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<div class="cv">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- derivation
+blocks: ink slab 480x128 (bleeds off the right edge), over-red bar 408x48, fair-yellow marker 12x240, ok-green 96x32 and estimate-grey 48x32 satellites; spacing 16/24/32/48
+arrangement: staggered stack, the tape on top and the bar growing underneath it, as on the report screen
+pattern: literal motif (ruler ticks); a measuring tape is the product, so ticks at a 12px pitch with every fifth one long, 40 ticks
+steps and radii: space-16/24/32/48, radius-input 6, radius-sheet 2 for the marker
+-->
+<rect class="ink r6" x="480" y="24" width="520" height="128"/>
+<g class="tk" id="ticks"></g>
+<rect class="red r6" x="480" y="168" width="408" height="48"/>
+<rect class="yel mk r2" x="516" y="8" width="12" height="240"/>
+<rect class="grn r6" x="480" y="232" width="96" height="32"/>
+<rect class="est r6" x="592" y="232" width="48" height="32"/>
+</svg>
+<div class="nm"><h1>idealo Wertcheck</h1><p>What is my stuff actually worth? A knowledgeable friend with a measuring tape.</p></div>
+</div>
+<script>
+(function(){
+  var g = document.getElementById('ticks'), ns = 'http://www.w3.org/2000/svg';
+  for (var i = 0; i < 40; i++) {
+    var x = 492 + i * 12, long = i % 5 === 0;
+    var r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', x); r.setAttribute('y', 24); r.setAttribute('width', long ? 2 : 1.5); r.setAttribute('height', long ? 36 : 20);
+    if (x > 505 && x < 540) { r.setAttribute('opacity', 0); }
+    g.appendChild(r);
+  }
+})();
+</script>

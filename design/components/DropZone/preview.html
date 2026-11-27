@@ -1,0 +1,34 @@
+<!-- @dsCard group="Step 1 · Add details" height=520 subtitle="Drag and drop, file picker, phone camera" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+html, body { margin: 0; background: var(--paper); }
+.pv-tools { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 12px 24px; border-bottom: 1px dashed var(--line); background: var(--paper); font: 14px/1.4 var(--font-sans); color: var(--ink-muted); position: sticky; top: 0; z-index: 5; }
+.pv-group { display: inline-flex; border: 1.5px solid var(--field-border); border-radius: 8px; overflow: hidden; }
+.pv-group button { font: inherit; font-size: 14px; background: var(--surface); color: var(--ink); border: 0; padding: 6px 12px; cursor: pointer; }
+.pv-group button + button { border-left: 1px solid var(--line); }
+.pv-group button[aria-pressed="true"] { background: var(--fair-yellow); color: var(--on-yellow); font-weight: 500; }
+.pv-replay { font: inherit; font-size: 14px; background: none; border: 0; text-decoration: underline; color: var(--ink); cursor: pointer; padding: 6px 0; }
+</style>
+<div id="root"></div>
+<script>
+
+var WC = window.Wertcheck, h = React.createElement, useState = React.useState;
+var D = WC.demo;
+function Box(p){ return h('div', { className: 'wc-page', style: Object.assign({ padding: 24, minHeight: '100%' }, p.style || {}) }, p.children); }
+function Row(p){ return h('div', { style: { marginBottom: 28 } }, p.title && h('div', { className: 'wc-small wc-muted', style: { marginBottom: 10 } }, p.title), p.children); }
+function Page(p){
+  return h('div', { className: 'wc-page', style: p.mobile ? { width: 390, margin: '0 auto', border: '1px solid var(--line)' } : null },
+    h(WC.AppHeader, { status: p.status || 'live' }), h(WC.StepIndicator, { current: p.step }), p.children, h(WC.AppFooter));
+}
+function Switch(p){
+  return h('div', { className: 'pv-group', role: 'group', 'aria-label': p.label }, p.options.map(function(o){
+    return h('button', { key: o[0], type: 'button', 'aria-pressed': p.value === o[0], onClick: function(){ p.onChange(o[0]); } }, o[1]);
+  }));
+}
+function Tools(p){ return h('div', { className: 'pv-tools' }, p.children); }
+function mount(el){ ReactDOM.createRoot(document.getElementById('root')).render(el); }
+
+mount(h(Box, { style: { padding: 0 } },
+  h(Row, { title: 'Desktop' }, h('div', { className: 'wc-page', style: { padding: 24, maxWidth: 760 } }, h(WC.DropZone, null))),
+  h(Row, { title: 'Phone (Take a photo appears)' }, h('div', { className: 'wc-page', style: { padding: 16, width: 390 } }, h(WC.DropZone, null)))));
+</script>

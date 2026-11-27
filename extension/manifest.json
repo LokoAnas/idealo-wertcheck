@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "idealo Wertcheck (prototype)",
+  "version": "0.1.0",
+  "description": "Check whether a furnished flat's furniture surcharge is fair, using idealo prices.",
+  "permissions": ["sidePanel", "storage", "activeTab"],
+  "host_permissions": [
+    "https://www.immobilienscout24.de/*",
+    "https://*.immobilienscout24.de/*",
+    "http://localhost:3000/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.immobilienscout24.de/expose/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "idealo Wertcheck" },
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html", "panel.js", "panel.css"],
+      "matches": ["https://www.immobilienscout24.de/*"]
+    }
+  ],
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
