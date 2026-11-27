@@ -31,7 +31,7 @@ npm run dev                    # http://localhost:3000 → "Load example"
 
 No idealo login? Set `IDEALO_MODE=replay` to use the recorded prices in `fixtures/`.
 
-**Extension (Brave/Chrome):** `npm run ext:build`, then `brave://extensions` → Developer mode → Load unpacked → `extension/dist`. Details: [extension/README.md](extension/README.md).
+**Extension (Brave/Chrome):** download it with the button on the [live site](https://idealo-wertcheck-production.up.railway.app), or build it: `npm run ext:build`, then `brave://extensions` → Developer mode → Load unpacked → `extension/dist`. Details: [extension/README.md](extension/README.md).
 
 ## Good to know
 
