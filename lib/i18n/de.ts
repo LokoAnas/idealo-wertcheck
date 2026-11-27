@@ -7,6 +7,14 @@ import type { Key } from "./en";
 export const de: Record<Key, string> = {
   // shell
   "lang.label": "Sprache",
+  "ext.title": "Inserate direkt auf ImmoScout24 prüfen",
+  "ext.lede": "Die kostenlose Browser-Erweiterung für Chrome oder Brave. Ein Klick auf ein möbliertes Inserat öffnet diesen Check daneben.",
+  "ext.download": "Erweiterung herunterladen",
+  "ext.s1": "Die ZIP-Datei herunterladen und entpacken.",
+  "ext.s2": "brave://extensions (Chrome: chrome://extensions) in einem neuen Tab öffnen.",
+  "ext.s3": "Entwicklermodus einschalten (oben rechts).",
+  "ext.s4": "Auf „Entpackte Erweiterung laden“ klicken und den entpackten Ordner wählen.",
+  "ext.s5": "Ein möbliertes Inserat auf ImmoScout24 öffnen und „Möblierungszuschlag prüfen“ klicken.",
   "theme.label": "Farbschema",
   "theme.toDark": "Zum dunklen Modus wechseln",
   "theme.toLight": "Zum hellen Modus wechseln",

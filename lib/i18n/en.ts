@@ -5,6 +5,14 @@
 export const en = {
   // shell
   "lang.label": "Language",
+  "ext.title": "Check listings right on ImmoScout24",
+  "ext.lede": "Get the free browser extension for Chrome or Brave. One click on a furnished listing opens this check beside it.",
+  "ext.download": "Download the extension",
+  "ext.s1": "Download the ZIP file and unzip it.",
+  "ext.s2": "Open brave://extensions (Chrome: chrome://extensions) in a new tab.",
+  "ext.s3": "Turn on Developer mode (top right).",
+  "ext.s4": "Click Load unpacked and pick the unzipped folder.",
+  "ext.s5": "Open a furnished listing on ImmoScout24 and click Check the furniture surcharge.",
   "theme.label": "Colour theme",
   "theme.toDark": "Switch to dark mode",
   "theme.toLight": "Switch to light mode",

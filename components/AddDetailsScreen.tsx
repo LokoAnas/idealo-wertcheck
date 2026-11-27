@@ -1,5 +1,6 @@
 import { DropZone } from "./DropZone";
 import { ErrorBanner } from "./ErrorBanner";
+import { ExtensionCard } from "./ExtensionCard";
 import { FileChip } from "./FileChip";
 import { LoadExampleButton } from "./LoadExampleButton";
 import { PasteBox } from "./PasteBox";
@@ -91,6 +92,7 @@ export function AddDetailsScreen(p: AddDetailsScreenProps) {
           {!p.canSubmit && <span className="wc-hint">{t("add.hint")}</span>}
         </div>
       </div>
+      <ExtensionCard />
     </main>
   );
 }

@@ -3,7 +3,10 @@ import type { ListingPayload } from "../../lib/listing/schema";
 // Constants and message types shared by the extension's scripts (EXTENSION_SPEC §3).
 
 /** The only server the extension talks to. */
-export const SERVER = "http://localhost:3000";
+/** Where the Wertcheck server lives: set at build time (EXT_SERVER), http://localhost:3000 for a local build. */
+declare const __SERVER__: string;
+export const SERVER: string = typeof __SERVER__ !== "undefined" ? __SERVER__ : "http://localhost:3000";
+const LOCAL = new URL(SERVER).hostname === "localhost";
 
 export const KEYS = {
   /** chrome.storage.session: per tab, what the panel should show */
@@ -52,7 +55,7 @@ export type RunCheckMessage = { type: "run-check"; panelAlreadyOpen?: boolean };
 export type OpenDrawerMessage = { type: "open-drawer"; tabId: number };
 
 export const MESSAGES = {
-  serverDown: "Wertcheck server isn't running. Start it with npm run dev.",
+  serverDown: LOCAL ? "Wertcheck server isn't running. Start it with npm run dev." : "Can't reach Wertcheck right now. Try again in a moment.",
   serverError: "Something went wrong reading this listing. Try again.",
   noPhotos: "No photos could be read; using the listing text only.",
   shields: "If nothing happens, try lowering Brave Shields for this site.",

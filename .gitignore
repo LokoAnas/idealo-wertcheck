@@ -32,3 +32,7 @@ npm-debug.log*
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# built by extension/package.mjs
+/public/wertcheck-extension.zip
+extension/dist-site/
