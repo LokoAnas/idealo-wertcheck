@@ -4,6 +4,8 @@
 
 Berlin landlords add a **furniture surcharge** to furnished flats. Is it fair? Wertcheck prices the furniture with **live idealo data** and checks it against Berlin's official guideline (2% of the furniture's value per month).
 
+**Live demo: https://idealo-wertcheck-production.up.railway.app**
+
 Built for the idealo challenge *"Build Something We Didn't Expect"*, AI Agents Berlin hackathon.
 
 <p>
