@@ -63,7 +63,8 @@ export function AddDetailsScreen(p: AddDetailsScreenProps) {
   }
 
   return (
-    <main className="wc-screen">
+    <main className="wc-screen wc-add-layout">
+      <div className="wc-add-main">
       {lede}
       <div className="wc-add-grid">
         {p.error && (
@@ -92,7 +93,10 @@ export function AddDetailsScreen(p: AddDetailsScreenProps) {
           {!p.canSubmit && <span className="wc-hint">{t("add.hint")}</span>}
         </div>
       </div>
-      <ExtensionCard />
+      </div>
+      <aside className="wc-add-aside" aria-label={t("ext.title")}>
+        <ExtensionCard />
+      </aside>
     </main>
   );
 }
