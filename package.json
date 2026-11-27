@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3000",
+    "start": "next start -p ${PORT:-3000} -H 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "idealo:login": "tsx --env-file-if-exists=.env.local scripts/idealo-login.ts",
     "idealo:probe": "tsx --env-file-if-exists=.env.local scripts/idealo-probe.ts",
@@ -47,5 +47,8 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

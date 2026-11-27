@@ -8,6 +8,11 @@ export async function register() {
 
   const { startKeepAlive } = await import("./lib/idealo/session");
 
+  // Hosted: the idealo login can't be done in a browser on the server, so a session made on a laptop is passed in
+  // as base64 (IDEALO_AUTH_JSON_B64) and written once to the persistent volume (IDEALO_AUTH_FILE). Never overwritten.
+  const { seedAuthFromEnv } = await import("./lib/idealo/seed");
+  seedAuthFromEnv();
+
   const env = getEnv();
   const token = readTokenState();
   const usage = getUsage();
